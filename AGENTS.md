@@ -46,7 +46,7 @@ Verify things by inspecting the container / host directly - never assume a path.
     strategy="semantic_unavailable" (never a false confident "llm" verdict).
   - spotify/: OAuth + download.
 - Frontend (React): docker/frontend/ (built to dist/, served by nginx).
-- Compose: api (:8000) + frontend (:3000). DB at ./data/playsense.db.
+- Compose: api (:8000) + frontend (nginx :8080). Both images run as an unprivileged user (api uid 1000, nginx uid 101): bind-mounted `data/` and the credentials dir must be writable by uid 1000, and frontend publishes use `-p <host>:8080`. DB at ./data/playsense.db.
 
 ## 3. Test / verify changes
 

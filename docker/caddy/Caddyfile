@@ -4,5 +4,5 @@
 
 local-ai-machine.local:6111 {
 	tls /etc/certs/tracker.crt /etc/certs/tracker.key
-	reverse_proxy frontend:80
+	reverse_proxy frontend:8080
 }

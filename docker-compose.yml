@@ -8,7 +8,7 @@
 # compose in this environment). This file documents the equivalent topology.
 #
 # Traffic chain:
-#   browser -> caddy (HTTPS :6111) -> frontend (nginx :80) -> api (:8000)
+#   browser -> caddy (HTTPS :6111) -> frontend (nginx :8080) -> api (:8000)
 #
 # Only caddy is exposed to the host (port 6111). The frontend and api are
 # reached by container name on the shared network - no other host ports.

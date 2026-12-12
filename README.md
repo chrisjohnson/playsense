@@ -19,7 +19,7 @@ default); the pipeline degrades gracefully when the model is unavailable.
 
 ## Architecture
 
-Browser -> frontend (nginx:80)
+Browser -> frontend (nginx:8080)
                   | proxies /api/ -> api (uvicorn:8000) -> SQLite DB (/data)
 
    api -> Spotify API (OAuth2 + PKCE)
@@ -122,7 +122,7 @@ docker run -d --name api --add-host host.docker.internal:host-gateway \
   playsense:backend
 
 # Run the frontend (nginx). It proxies /api/ to the api container.
-docker run -d --name playsense-frontend -p 3000:80 playsense:frontend
+docker run -d --name playsense-frontend -p 3000:8080 playsense:frontend
 
 Then open http://localhost:3000.
 
